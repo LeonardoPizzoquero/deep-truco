@@ -1,7 +1,6 @@
 //! A second solver, written apart and without the shortcuts of the first. It exists only to check it (docs/RULE.md, rule 4).
 use rayon::prelude::*;
 use std::collections::HashMap;
-use std::sync::Mutex;
 use std::time::Instant;
 const K: usize = 13;
 const HIDE: usize = 13;
@@ -18,8 +17,6 @@ struct Cards {
     lists: Vec<List>,
     child: Vec<Vec<Option<(usize, Move)>>>,
     slots: Vec<Vec<u8>>,
-    w: Vec<Vec<f32>>,
-    wl: Mutex<()>,
     nh: usize,
     wh: Vec<f32>,
 }
@@ -75,8 +72,6 @@ impl Cards {
             lists: vec![List { hand: (0..nh as u16).collect(), rest: hands, n: vec![3; nh] }],
             child: vec![],
             slots: vec![],
-            w: vec![],
-            wl: Mutex::new(()),
             nh,
             wh,
         };
@@ -225,9 +220,6 @@ impl Game {
     }
     fn can_raise(&self, n: &Node, p: u8) -> bool {
         n.owner != p && n.stake < self.top[p as usize]
-    }
-    fn slots(&self, n: &Node) -> usize {
-        if n.pend { 3 } else { 7 }
     }
     fn size(&self, n: &Node, memo: &mut HashMap<Node, usize>) -> usize {
         if let Some(&s) = memo.get(n) {

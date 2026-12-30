@@ -88,7 +88,8 @@ impl Table40 {
     }
 }
 
-/// What was done, counted by hand and situation: [hand, round, stake, first round (0 lost, 1 won, 2 tied, 3 not over), has to answer, is first to play] -> [card, hidden card, raise, accept, fold].
+/// What was done, counted by hand and situation. Key: hand, round, stake, first round (0 lost, 1 won, 2 tied, 3 not over), has to answer,
+/// is first to play. Counts: card, hidden card, raise, accept, fold.
 pub type Log = HashMap<[u16; 6], [u32; 5]>;
 /// Plays `n` hands at a score with both sides following `y`. Gives the mean worth for the dealer and its standard error.
 pub fn simulate(g: &Game, y: &[f32], n: usize, seed: u64, log: bool) -> (f64, f64, Log) {

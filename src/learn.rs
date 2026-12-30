@@ -24,7 +24,7 @@ impl Walk<'_> {
         let u = self.g.win[s][w];
         if self.me == 0 { u } else { -u }
     }
-    /// out[i] += u * sum of weight(i, j) r[j], for each hand i of player `p` against r of the other
+    /// `out[i] += u * sum of weight(i, j) r[j]`, for each hand i of player `p` against r of the other
     #[inline]
     pub fn weigh(&self, f: &Fit, p: usize, r: &[f32], u: f32, out: &mut [f32]) {
         let (a, b) = if p == 0 { (&f.a, &f.b) } else { (&f.b, &f.a) };

@@ -19,7 +19,7 @@ pub struct Game {
     pub first: usize,
 }
 impl Game {
-    /// win[stake][winner]: worth for player 0. top[p]: stake above which player p gains nothing by raising.
+    /// `win[stake][winner]`: worth for player 0. `top[p]`: stake above which player p gains nothing by raising.
     pub fn new(k: Arc<Cards>, win: [[f32; 2]; 5], top: [usize; 2], first: usize) -> Self {
         let size = vec![[0; NB]; k.c.len()];
         let mut g = Self { k, win, top, size, fin: [[0; NB]; 2], first };

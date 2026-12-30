@@ -28,7 +28,7 @@ pub struct C {
     pub kids: [u32; 14],
     f: std::sync::OnceLock<Fit>,
 } // kids: next state, or END | winner. last: leads the third round
-/// weight(i, j) = a[i] b[j] + the few exceptions, where both may hold the same kind of card. i: player 0, j: player 1
+/// `weight(i, j) = a[i] b[j]` + the few exceptions, where both may hold the same kind of card. i: player 0, j: player 1
 #[derive(Clone, Default)]
 pub struct Fit {
     pub a: Vec<f32>,
