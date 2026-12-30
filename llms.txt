@@ -1,0 +1,33 @@
+# Deep Truco
+
+> Near-perfect play for two-player truco paulista, computed for all 144 scores of a match. A perfect opponent gains at most half
+> a percentage point of winning a whole match against it. Play at https://deeptruco.leonardopizzoquero.dev
+
+Rules: 12 points, a turned card, stakes 1-3-6-9-12, mão de onze, cards face down from the second round. No signals, two players.
+Not for use during games for money.
+
+## Command
+
+deep-truco grid FILE EPS LOWEST: solve every score down to the total LOWEST and append them to FILE
+deep-truco export FILE EPS FOLDER: save the first round of every score, from the values in FILE
+deep-truco play FILE DEALER OTHER TURNED EPS HANDS [LOG]: solve one score and play it card by card
+deep-truco duel FILE DEALER OTHER TURNED HANDS: the engine of the browser against the full strategy
+
+- EPS: what a player may still gain in one hand, from -1 to +1; 0.001 is what was used
+- TURNED: 0 to 8, the place of the turned rank among the nine plain ranks, from weak to strong
+- exit code: 0 done, 2 the command is wrong
+
+## Data
+
+data/scores.tsv: lines "S dealer other value most-for-dealer most-for-other seconds" (tab separated). The value is for the dealer,
+from -1 (match lost) to +1 (match won); the chance of winning is (1 + value) / 2.
+
+## Library (Rust)
+
+deep_truco::live::Live plays one hand: new(cards, table, dealer, other, first_round_file, hands, person, seed), then mover(),
+offers() (each with its share in the strategy), act(index), draw(), result().
+
+## More
+
+- README.md: results, limits, method
+- AGENTS.md: how to work on the repository

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deeptruco.leonardopizzoquero.dev/sitemap.xml

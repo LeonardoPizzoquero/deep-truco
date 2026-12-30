@@ -1,0 +1,53 @@
+[workspace]
+members = ["web/wasm"]
+exclude = ["check"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["Leonardo Pizzoquero"]
+license = "MIT"
+repository = "https://github.com/LeonardoPizzoquero/deep-truco"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# The solver walks several arrays with one index, and its functions take what the tree carries.
+needless_range_loop = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+[package]
+name = "deep-truco"
+description = "Near-perfect play for two-player truco paulista, computed for every score"
+keywords = ["truco", "card-game", "game-theory", "cfr", "solver"]
+categories = ["games", "mathematics"]
+include = ["src/**", "tests/**", "data/scores.tsv", "Cargo.toml", "README.md", "LICENSE"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = ["parallel"]
+# Solves the nine turned cards at the same time. The browser goes without it.
+parallel = ["dep:rayon"]
+
+[dependencies]
+rayon = { version = "1", optional = true }
+
+[[bin]]
+name = "deep-truco"
+path = "src/main.rs"
+required-features = ["parallel"]
+
+[lints]
+workspace = true
+
+[profile.release]
+lto = "fat"
+codegen-units = 1

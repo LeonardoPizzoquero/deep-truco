@@ -1,0 +1,11 @@
+[package]
+name = "independent-check"
+publish = false
+version = "0.0.0"
+edition = "2024"
+[dependencies]
+rayon = "1"
+[profile.release]
+debug = 1
+lto = "fat"
+codegen-units = 1
