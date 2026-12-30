@@ -164,7 +164,7 @@ export function Ask({ engine }: { engine: Engine }) {
         ) : answer === 'wait' ? (
           <p>Calculando…</p>
         ) : answer === 'failed' ? (
-          <p>Este placar ainda não está disponível.</p>
+          <p>Não deu para carregar a resposta. Mude uma carta para tentar de novo.</p>
         ) : (
           <>
             <Shares

@@ -23,20 +23,34 @@ export interface Deal {
 export type Call =
   ({ do: 'deal' } & Deal) | { do: 'act'; offer: number } | { do: 'draw' } | { do: 'fetch'; file: string };
 
-export function createEngine() {
-  const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+export function createEngine(start = () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })) {
   const waiting = new Map<number, { ok: (x: never) => void; no: (e: Error) => void }>();
+  let worker: Worker | null = null;
   let next = 0;
-  worker.onmessage = ({ data }) => {
-    const w = waiting.get(data.id);
-    waiting.delete(data.id);
-    if (data.error) w?.no(new Error(data.error));
-    else w?.ok(data.answer as never);
-  };
+
+  /** The worker, or a new one if the last could not start: a file may be missing for a moment. */
+  function running() {
+    if (worker) return worker;
+    const fresh = start();
+    fresh.onmessage = ({ data }) => {
+      const w = waiting.get(data.id);
+      waiting.delete(data.id);
+      if (data.error) w?.no(new Error(data.error));
+      else w?.ok(data.answer as never);
+    };
+    fresh.onerror = () => {
+      fresh.terminate();
+      if (worker === fresh) worker = null;
+      for (const w of waiting.values()) w.no(new Error('the engine stopped'));
+      waiting.clear();
+    };
+    return (worker = fresh);
+  }
   const ask = <T>(call: Call) =>
     new Promise<T>((ok, no) => {
-      waiting.set(++next, { ok, no });
-      worker.postMessage({ id: next, call });
+      const id = ++next;
+      waiting.set(id, { ok, no });
+      running().postMessage({ id, call });
     });
   return {
     deal: (d: Deal) => ask<HandState>({ do: 'deal', ...d }),

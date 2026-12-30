@@ -64,7 +64,7 @@ export function Table({ engine }: { engine: Engine }) {
     phase === 'loading'
       ? 'Embaralhando…'
       : phase === 'failed'
-        ? 'Este placar ainda não está disponível.'
+        ? 'Não deu para carregar esta mão.'
         : phase === 'hand-over' || phase === 'match-over'
           ? `${match.last!.folded && match.last!.winner === 'you' ? `${RIVAL} correu. ` : ''}${match.last!.winner === 'you' ? 'Você ganhou' : `${RIVAL} ganhou`} ${match.last!.points === 1 ? '1 ponto' : `${match.last!.points} pontos`}.`
           : !yours
